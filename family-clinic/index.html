@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrenhaven Family Health | Primary care in Columbus, OH</title>
+<meta name="robots" content="noindex">
+<!-- A fictional family clinic, designed as a demo. -->
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--ink:#04345D;--grey:#5B6675;--line:#E6E2D8;--soft:#F4F1EA;--bg:#FCFAF6;--v:#04345D;--vl:#E7EEF5;--vm:#D9F99D;--mute:#6E86A0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;height:48px;padding:0 8px 0 20px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
+.btn em{font-style:normal;width:32px;height:32px;border-radius:6px;background:var(--vm);color:var(--ink);display:grid;place-items:center;font-size:14px}
+.btn.l{background:#fff;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:8px;background:#EFECE4}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--v)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.1}
+h2{font-size:clamp(30px,4vw,46px)}
+.sec{padding:96px 0}.soft{background:var(--soft)}
+.ctr{text-align:center;max-width:620px;margin:0 auto 48px}.ctr p{color:var(--grey);margin-top:12px}
+/* top bar + nav */
+.top{background:var(--ink);color:#fff;font-size:13px}.top .w{display:flex;justify-content:space-between;height:40px;align-items:center}.top span+span{margin-left:24px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(252,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;color:var(--vm);font-style:normal;font-size:18px;line-height:1}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:15px;color:#333}
+.mnu{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center}
+/* hero */
+.hero{background:var(--soft)}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:stretch;padding-top:0;padding-bottom:0}
+.hero .tx{padding:88px 0 96px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(42px,5.6vw,72px);margin:22px 0 22px}.hero h1 span{color:var(--mute)}
+.hero p.l{font-size:19px;color:var(--grey);max-width:470px}
+.hero .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .ph{position:relative;margin-right:calc(-1*(100vw - min(100vw,1200px))/2 - 32px)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.ft{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:500;box-shadow:0 18px 40px -18px rgba(10,10,10,.35)}
+.ft i{width:30px;height:30px;border-radius:50%;background:var(--vl);color:var(--v);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ft.a{top:56px;left:32px}.ft.b{bottom:120px;left:32px}.ft.c{bottom:56px;left:32px}
+/* quick links + find */
+.quick .w{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:72px}
+.quick i{width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--vm);display:grid;place-items:center;font-style:normal;font-size:20px;margin-bottom:18px}
+.quick h3{font-size:21px}.quick p{font-size:15px;color:var(--grey);margin:6px 0 12px}.quick a{font-size:14px;font-weight:500}
+.find{margin-top:56px}.find .w>div{border:1px solid var(--line);border-radius:28px;padding:36px 40px;box-shadow:0 30px 60px -40px rgba(10,10,10,.3)}
+.find h3{font-size:28px;text-align:center;margin-bottom:24px}
+.find form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px}
+.find label{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:var(--soft);font-size:12px;color:var(--grey)}
+.find label b{font-size:15px;font-weight:500;color:var(--ink)}.find .btn{height:auto;border-radius:14px}
+/* services */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.arw{display:flex;gap:10px}.arw button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}.arw button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:20px 22px 24px}.card h3{font-size:19px}.card p{font-size:14px;color:var(--grey);margin:6px 0 14px}.card a{font-size:14px;font-weight:500}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px}
+.why .col{display:flex;flex-direction:column;gap:20px}
+.why .f{background:#fff;border-radius:24px;padding:28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}
+.why .f i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;color:var(--v);font-size:18px}
+.why .f h3{font-size:21px;margin-bottom:6px}.why .f p{font-size:14px;color:var(--grey)}
+.why img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+/* band */
+.band{background:var(--ink);color:#fff}
+.band .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:88px;padding-bottom:88px;align-items:center}
+.band h2{max-width:460px}.band p{color:#B9C7D6;margin-top:16px;max-width:440px}
+.nums{display:grid;grid-template-columns:1fr 1fr}.nums div{padding:24px 0;border-top:1px solid rgba(255,255,255,.16)}.nums div:nth-child(odd){padding-right:24px}
+.nums b{display:block;font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}.nums span{font-size:14px;color:#B9C7D6}
+.strip{background:var(--vm);color:var(--ink);overflow:hidden;white-space:nowrap;font-size:15px;font-weight:500}
+.strip div{display:inline-flex;gap:40px;padding:14px 0;animation:mq 40s linear infinite}.strip span::before{content:"+";margin-right:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 20%;border-radius:24px}
+.doc h3{font-size:19px;margin-top:16px}.doc p{font-size:14px;color:var(--grey)}
+/* locations */
+.loc{border-top:1px solid var(--line)}
+.loc a{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.loc h3{font-size:24px}.loc p{font-size:14px;color:var(--grey);margin-top:6px}
+.loc img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:20px}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv div{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.rv p{font-size:16px}.rv b{font-size:14px;font-weight:500}.rv span{display:block;font-size:13px;color:var(--grey);font-weight:400}
+.smp{font-size:12px;color:var(--grey);text-align:right;margin-top:14px}
+/* articles */
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.art{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.art div{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.art small{font-size:13px;color:var(--grey)}.art h3{font-size:21px}.art a{font-size:14px;font-weight:500}
+.art img{width:100%;height:100%;object-fit:cover;min-height:240px}
+/* end + footer */
+.end{background:var(--ink);color:#fff}
+.end .cta{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:80px 0 56px;border-bottom:1px solid rgba(255,255,255,.16)}
+.end h2{max-width:520px}
+.end .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;padding:48px 0;font-size:14px;color:#B9C7D6}
+.end .cols h4{color:#fff;font-weight:500;font-size:14px;margin-bottom:12px}.end .cols li{list-style:none;margin-bottom:8px}
+.end .bot{display:flex;justify-content:space-between;gap:16px;padding:24px 0 32px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:#93A6BA;flex-wrap:wrap}
+
+:root{--grey:#44505E}
+h1,h2{font-weight:600}.quick h3,.card h3,.why .f h3,.doc h3,.loc h3,.art h3{font-weight:600}
+.hero h1{font-size:clamp(44px,6vw,80px);letter-spacing:-.045em}.hero h1 span{color:#2C6CA0}
+.hero p.l{color:#36424F;font-size:20px}
+.btn{height:52px;font-weight:600}.nav ul{color:#1E2B38;font-weight:500}
+.ft{font-size:15px;padding:12px 16px}.ft i{background:var(--ink);color:var(--vm)}
+.why .f i{width:52px;height:52px;background:var(--vl);font-size:20px}
+.loc img{object-position:50% 80%}.loc h3{font-size:26px}.loc p{font-size:15px}
+@media (max-width:900px){
+ .w{padding:0 20px}.top .w span:last-child{display:none}
+ .nav ul,.nav .btn{display:none}.mnu{display:grid}
+ .hero .w{grid-template-columns:1fr;gap:0}.hero .tx{padding:48px 0 40px}
+ .hero .ph{margin:0 -20px;height:420px}.ft.a{top:20px;left:20px}.ft.b{bottom:76px;left:20px}.ft.c{bottom:20px;left:20px}
+ .quick .w{grid-template-columns:1fr;gap:28px;padding-top:56px}
+ .find .w>div{padding:28px 20px}.find form{grid-template-columns:1fr}.find .btn{min-height:52px}
+ .sec{padding:64px 0}.sh{margin-bottom:28px}
+ .cards{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none}.card{scroll-snap-align:start}
+ .why{grid-template-columns:1fr}.why img{height:300px}.why .f{min-height:0;gap:24px}
+ .band .w{grid-template-columns:1fr;gap:32px;padding-top:64px;padding-bottom:64px}
+ .nums b{font-size:32px} .team{grid-template-columns:1fr 1fr;gap:16px}
+ .loc a{grid-template-columns:1fr;gap:16px}
+ .rv{grid-template-columns:repeat(3,85%);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+ .arts,.art{grid-template-columns:1fr}.art img{min-height:200px;order:-1}
+ .end .cta{flex-direction:column;align-items:flex-start;padding-top:56px}.end .cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>Accepting new patients · Call (614) 555-0148</span><span><span>Patient portal</span><span>Pay a bill</span></span></div></div>
+<header class="nav"><div class="w">
+ <a class="brand" href="#"><i>+</i>Wrenhaven</a>
+ <ul><li>Services</li><li>Providers</li><li>Locations</li><li>Insurance</li><li>Health library</li></ul>
+ <a class="btn" href="#find">Book an appointment <em>→</em></a>
+ <span class="mnu" aria-hidden="true">☰</span>
+</div></header>
+
+<section class="hero"><div class="w">
+ <div class="tx">
+  <span class="tag"><i></i>Primary care, open 7 days</span>
+  <h1>Care you can trust, <span>close to home.</span></h1>
+  <p class="l">Same-day sick visits, annual physicals and ongoing care for the whole family. Most major insurance plans and Medicare accepted.</p>
+  <div class="cta"><a class="btn" href="#find">Book an appointment <em>→</em></a><a class="btn l" href="#team" style="border:1px solid var(--line)">Find a provider</a></div>
+ </div>
+ <div class="ph"><img src="img/hero2.jpg" alt="A doctor explaining results to an older patient">
+  <span class="ft a"><i>✓</i>Accepting new patients</span><span class="ft b"><i>◷</i>Same-day appointments</span><span class="ft c"><i>☎</i>Results in your portal</span></div>
+</div></section>
+
+<section class="quick"><div class="w">
+ <div><i>✚</i><h3>Get care today</h3><p>Walk-ins welcome, or save your spot online for a same-day sick visit.</p><a href="#">See today's slots →</a></div>
+ <div><i>▦</i><h3>Book an appointment</h3><p>Choose a provider and a time. We confirm by text.</p><a href="#find">Book now →</a></div>
+ <div><i>☺</i><h3>Patient portal</h3><p>Test results, refills and bills, all in one place.</p><a href="#">Sign in →</a></div>
+</div></section>
+
+<section class="find" id="find"><div class="w"><div>
+ <h3>Find a provider</h3>
+ <form onsubmit="return false"><label>Specialty<b>Family medicine</b></label><label>Location<b>Clintonville</b></label><label>Day<b>Today</b></label><button class="btn" type="button">Search</button></form>
+</div></div></section>
+
+<section class="sec" id="services"><div class="w">
+ <div class="sh"><h2>Care for every stage<br>of life</h2><div class="arw"><button aria-label="Previous">←</button><button class="on" aria-label="Next">→</button></div></div>
+ <div class="cards">
+  <div class="card"><img src="img/svc-gp.jpg" alt="A doctor in consultation"><div><h3>Primary care</h3><p>Annual physicals, sick visits and ongoing care for diabetes and blood pressure.</p><a href="#">Learn more →</a></div></div>
+  <div class="card"><img src="img/svc-child.jpg" alt="A doctor examining a child"><div><h3>Pediatrics</h3><p>Well-child visits, vaccines, sports physicals and same-day fever visits.</p><a href="#">Learn more →</a></div></div>
+  <div class="card"><img src="img/svc-senior.jpg" alt="An older patient at the clinic"><div><h3>Medicare and senior care</h3><p>Annual Wellness Visits, medication reviews and fall-risk checks.</p><a href="#">Learn more →</a></div></div>
+  <div class="card" style="background:var(--ink);color:#fff;border:0"><div style="padding:28px 26px;display:flex;flex-direction:column;height:100%"><h3>More services</h3><p style="color:#C9D6E3;margin-bottom:18px">Women's health · Lab and X-ray on site · Flu shots and vaccines · Telehealth visits · Travel health · Behavioral health</p><a href="#" style="color:var(--vm);margin-top:auto">See all services →</a></div></div>
+ </div>
+</div></section>
+
+<section class="sec soft"><div class="w">
+ <div class="ctr"><h2>Why families choose Wrenhaven</h2><p>Unhurried visits, a care team that knows your history, and answers when you need them.</p></div>
+ <div class="why">
+  <div class="col"><div class="f"><i>✚</i><div><h3>Time with your provider</h3><p>Visits that start on time and never feel rushed.</p></div></div>
+   <div class="f"><i>◷</i><div><h3>Open 7 days</h3><p>Early mornings, evenings and weekends.</p></div></div></div>
+  <img src="img/consult.jpg" alt="A doctor talking with a patient">
+  <div class="col"><div class="f"><i>◈</i><div><h3>Lab and X-ray on site</h3><p>Blood work and imaging without a second trip.</p></div></div>
+   <div class="f"><i>♡</i><div><h3>Message your care team</h3><p>Questions, refills and results through the patient portal.</p></div></div></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="w">
+ <div><h2>Primary care, lab and X-ray under one roof</h2><p>From your first visit to your follow-up, one team and one chart.</p><a class="btn l" href="#find" style="margin-top:28px">Book an appointment <em>→</em></a></div>
+ <div class="nums"><div><b>7 days</b><span>open every week</span></div><div><b>Same day</b><span>sick visits, most days</span></div><div><b>On site</b><span>lab and X-ray</span></div><div><b>24/7</b><span>patient portal</span></div></div>
+</div>
+<div class="strip"><div><span>Primary care</span><span>Pediatrics</span><span>Women's health</span><span>Annual physicals</span><span>Lab and X-ray</span><span>Flu shots</span><span>Telehealth</span><span>Primary care</span><span>Pediatrics</span><span>Women's health</span><span>Annual physicals</span><span>Lab and X-ray</span><span>Flu shots</span><span>Telehealth</span></div></div>
+</section>
+
+<section class="sec" id="team"><div class="w">
+ <div class="sh"><h2>Meet our providers</h2><a class="btn l" href="#" style="border:1px solid var(--line)">All providers</a></div>
+ <div class="team">
+  <div class="doc"><img src="img/doc1.jpg" alt="Clara Hughes, MD"><h3>Clara Hughes, MD</h3><p>Family medicine</p></div>
+  <div class="doc"><img src="img/doc3.jpg" alt="Arjun Mehra, MD"><h3>Arjun Mehra, MD</h3><p>Pediatrics</p></div>
+  <div class="doc"><img src="img/doc2.jpg" alt="Amara Okafor, DO"><h3>Amara Okafor, DO</h3><p>Women's health</p></div>
+  <div class="doc"><img src="img/doc4.jpg" alt="Henry Lowe, MD"><h3>Henry Lowe, MD</h3><p>Internal medicine</p></div>
+ </div>
+</div></section>
+
+<section class="sec soft" id="locations"><div class="w">
+ <h2 style="margin-bottom:36px">Our locations</h2>
+ <div class="loc">
+  <a href="#"><div><h3>Clintonville</h3><p>3180 Larkhill Ave, Columbus, OH · Open 7 days, 7 AM to 8 PM</p></div><img src="img/recep.jpg" alt="Reception at the Clintonville clinic"></a>
+  <a href="#"><div><h3>Grandview Lab and Imaging</h3><p>1045 Elmridge Rd, Grandview Heights, OH · Mon to Fri, 7 AM to 5 PM</p></div><img src="img/loc3.jpg" alt="The Grandview lab and imaging building"></a>
+ </div>
+</div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><h2>Insurance and payment</h2><a class="btn l" href="#" style="border:1px solid var(--line)">Check your plan</a></div>
+ <div class="rv">
+  <div><p>We're in network with most major plans, including Aetna, Blue Cross Blue Shield, Cigna, Humana and UnitedHealthcare.</p><b>Private insurance<span>Bring your card to every visit</span></b></div>
+  <div><p>Original Medicare and most Medicare Advantage plans are welcome, including your yearly Annual Wellness Visit.</p><b>Medicare<span>Both locations</span></b></div>
+  <div><p>No insurance? See our self-pay prices before you book, and pay by card or through the portal.</p><b>Self-pay<span>Prices listed online</span></b></div>
+ </div>
+</div></section>
+
+<section class="sec soft"><div class="w">
+ <div class="ctr"><h2>From our health library</h2><p>Plain advice from our providers, for you and your family.</p></div>
+ <div class="arts">
+  <div class="art"><div><small>Health tips</small><h3>Caring for a parent at home: what helps most</h3><a href="#">Read article →</a></div><img src="img/art1.jpg" alt="A patient holding a carer's hand"></div>
+  <div class="art"><div><small>Healthy aging</small><h3>Staying active after 60, one small step at a time</h3><a href="#">Read article →</a></div><img src="img/art2.jpg" alt="A nurse and an older patient sharing a high five"></div>
+ </div>
+</div></section>
+
+<footer class="end">
+ <div class="strip"><div><span>Accepting new patients</span><span>Open 7 days</span><span>Same-day sick visits</span><span>Medicare welcome</span><span>Accepting new patients</span><span>Open 7 days</span><span>Same-day sick visits</span><span>Medicare welcome</span></div></div>
+ <div class="w">
+  <div class="cta"><h2>New to Wrenhaven? Book your first visit.</h2><a class="btn l" href="#find">Book an appointment <em>→</em></a></div>
+  <div class="cols">
+   <div><a class="brand" href="#" style="color:#fff"><i>+</i>Wrenhaven</a><p style="margin-top:14px;max-width:260px">Wrenhaven Family Health. Primary care for every age in central Ohio.</p></div>
+   <div><h4>Quick links</h4><ul><li>About us</li><li>Find a provider</li><li>Patient portal</li><li>Pay a bill</li></ul></div>
+   <div><h4>Services</h4><ul><li>Primary care</li><li>Pediatrics</li><li>Women's health</li><li>Medicare and senior care</li></ul></div>
+   <div><h4>Contact</h4><ul><li>3180 Larkhill Ave, Columbus, OH 43214</li><li>(614) 555-0148</li><li>Fax (614) 555-0149</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Wrenhaven Family Health. All rights reserved.</span><span>Notice of Privacy Practices · Terms · Accessibility</span></div>
+ </div>
+</footer>
+</body>
+</html>
